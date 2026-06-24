@@ -1,0 +1,13 @@
+# emacs files
+*~
+
+# ocaml & dune files
+*.install
+_build/
+.merlin
+
+# website
+_site
+
+# macos
+.DS_Store

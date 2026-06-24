@@ -1,0 +1,15 @@
+global protocol DistinctLoopEntries(role A, role B) {
+  rec OUTER {
+    Start() from A to B;
+    rec INNER {
+      Step() from A to B;
+      choice at A {
+        Outer() from A to B;
+        continue OUTER;
+      } or {
+        Inner() from A to B;
+        continue INNER;
+      }
+    }
+  }
+}

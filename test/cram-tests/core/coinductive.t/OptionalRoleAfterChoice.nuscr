@@ -1,0 +1,10 @@
+global protocol OptionalRoleAfterChoice(role p, role q, role r) {
+  choice at p {
+    l1() from p to q;
+  } or {
+    l2() from p to q;
+    choice at q {
+      l3() from q to r;
+    }
+  }
+}

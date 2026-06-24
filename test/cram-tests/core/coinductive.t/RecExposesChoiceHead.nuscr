@@ -1,0 +1,13 @@
+global protocol RecExposesChoiceHead(role C, role S, role D) {
+  m2() from C to S;
+  choice at C {
+    m(int) from C to D;
+    m1(int) from C to S;
+  } or {
+    rec SEND {
+      m1(int) from C to D;
+      m2(int) from C to S;
+      continue SEND;
+    }
+  }
+}

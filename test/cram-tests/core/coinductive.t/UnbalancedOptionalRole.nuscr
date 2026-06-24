@@ -1,0 +1,8 @@
+global protocol UnbalancedOptionalRole(role A, role B, role C) {
+  choice at A {
+    Left() from A to B;
+    Ping() from A to C;
+  } or {
+    Right() from A to B;
+  }
+}

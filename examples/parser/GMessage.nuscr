@@ -1,0 +1,16 @@
+
+
+global protocol GMessageTest(role Buyer,role SellerA,role SellerB) {
+  buy(Order,Customer) from Buyer to SellerA;
+  buy(Order,Customer) from Buyer to SellerA,SellerB;
+        (* it was buy(o:Order,c:Customer)... *)
+  buy(Order, Customer) from Buyer to SellerA;
+  buy(Order) from Buyer to SellerA,SellerB;
+  buy(Order) from Buyer to SellerA;
+}
+
+global protocol PlaceOrder(role Buyer,role Seller) {
+}
+
+global protocol Receipt(role Buyer,role Seller) {
+}

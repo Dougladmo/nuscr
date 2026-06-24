@@ -1,0 +1,19 @@
+
+
+
+
+
+global protocol Proto1(role A, role B, role C)
+{
+  choice at A
+  {
+    1(Int) from A to B;
+    2(Int) from A to C;
+    do Proto1(A, B, C);
+  }
+  or
+  {
+    3(Str) from A to C;
+    4(Str) from A to B;
+  }
+}

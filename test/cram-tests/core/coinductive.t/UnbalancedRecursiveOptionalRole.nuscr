@@ -1,0 +1,13 @@
+global protocol UnbalancedRecursiveOptionalRole(role p, role q, role r) {
+  rec t {
+    choice at p {
+      l1() from p to q;
+      continue t;
+    } or {
+      l2() from p to q;
+      choice at q {
+        l3() from q to r;
+      }
+    }
+  }
+}

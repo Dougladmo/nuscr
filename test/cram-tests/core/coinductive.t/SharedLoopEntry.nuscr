@@ -1,0 +1,13 @@
+global protocol SharedLoopEntry(role A, role B) {
+  rec X {
+    rec Y {
+      choice at A {
+        m1() from A to B;
+        continue X;
+      } or {
+        m2() from A to B;
+        continue Y;
+      }
+    }
+  }
+}

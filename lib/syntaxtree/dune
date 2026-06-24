@@ -1,0 +1,4 @@
+(menhir
+ (modules parser)
+ (flags
+  ("--explain" "-la" "2")))

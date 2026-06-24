@@ -1,0 +1,9 @@
+global protocol IncompatibleSameLabelPayload(role A, role B, role C) {
+  choice at A {
+    Left() from A to B;
+    Same(int) from B to C;
+  } or {
+    Right() from A to B;
+    Same(bool) from B to C;
+  }
+}

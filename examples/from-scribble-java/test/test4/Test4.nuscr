@@ -1,0 +1,17 @@
+
+
+
+
+
+global protocol Proto1(role A, role B)
+{
+  choice at A
+  {
+    Foo from A to B;
+    do Proto1(A, B);
+  }
+  or
+  {
+    Bar from A to B;
+  }
+}

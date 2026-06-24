@@ -1,0 +1,163 @@
+global protocol Gcf3(role p, role q, role r) {
+  choice at p {
+    l1() from p to r;
+    rec t1 {
+      choice at p {
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        continue t1;
+      } or {
+        b() from p to q;
+        l1() from p to q;
+      }
+    }
+  } or {
+    l2() from p to r;
+    rec t2 {
+      choice at p {
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        continue t2;
+      } or {
+        b() from p to q;
+        l2() from p to q;
+      }
+    }
+  } or {
+    l3() from p to r;
+    rec t3 {
+      choice at p {
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        a() from p to q;
+        continue t3;
+      } or {
+        b() from p to q;
+        l3() from p to q;
+      }
+    }
+  }
+}
+
+global protocol Gmf1(role p, role q, role r) {
+  rec t0 {
+    choice at q {
+      loop() from q to p;
+      rec t1 {
+        choice at q {
+          a() from q to r;
+          reset() from q to r;
+          continue t0;
+        } or {
+          b() from q to r;
+          choice at q {
+            reset() from q to p;
+            continue t0;
+          } or {
+            cont() from q to p;
+            continue t1;
+          }
+        }
+      }
+    } or {
+      done() from q to p;
+      done() from q to r;
+    }
+  }
+}
+
+global protocol Example4(role a, role b, role c, role d) {
+  choice at a {
+    l1() from a to b;
+    l3() from b to c;
+    rec t {
+      choice at a {
+        loop() from a to b;
+        choice at c {
+          loop() from c to d;
+          msg() from a to c;
+          continue t;
+        } or {
+          stop() from c to d;
+          rec t_ab {
+            msg() from a to c;
+            choice at a {
+              loop() from a to b;
+              continue t_ab;
+            } or {
+              stop() from a to b;
+              rec t_ac {
+                msg() from a to c;
+                continue t_ac;
+              }
+            }
+          }
+        }
+      } or {
+        stop() from a to b;
+        rec t_cd {
+          choice at c {
+            loop() from c to d;
+            msg() from a to c;
+            continue t_cd;
+          } or {
+            stop() from c to d;
+            rec t_ac {
+              msg() from a to c;
+              continue t_ac;
+            }
+          }
+        }
+      }
+    }
+  } or {
+    l2() from a to b;
+    l4() from b to c;
+    rec t {
+      choice at a {
+        loop() from a to b;
+        choice at c {
+          loop() from c to d;
+          msg() from a to c;
+          continue t;
+        } or {
+          stop() from c to d;
+          rec t_ab {
+            msg() from a to c;
+            choice at a {
+              loop() from a to b;
+              continue t_ab;
+            } or {
+              stop() from a to b;
+              rec t_ac {
+                msg() from a to c;
+                continue t_ac;
+              }
+            }
+          }
+        }
+      } or {
+        stop() from a to b;
+        rec t_cd {
+          choice at c {
+            loop() from c to d;
+            msg() from a to c;
+            continue t_cd;
+          } or {
+            stop() from c to d;
+            rec t_ac {
+              msg() from a to c;
+              continue t_ac;
+            }
+          }
+        }
+      }
+    }
+  }
+}

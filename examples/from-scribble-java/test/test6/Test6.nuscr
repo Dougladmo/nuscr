@@ -1,0 +1,12 @@
+
+
+
+
+
+global protocol Proto1(role A, role B)
+{
+  1(Int) from A to B;
+  2(Str) from B to A;
+  1(Int) from A to B;
+  2(Str) from B to A;
+}

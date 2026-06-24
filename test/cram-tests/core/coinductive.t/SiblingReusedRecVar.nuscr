@@ -1,0 +1,9 @@
+global protocol SiblingReusedRecVar(role A, role B) {
+  choice at A {
+    apple() from A to B;
+    rec X { red() from A to B; continue X; }
+  } or {
+    banana() from A to B;
+    rec X { yellow() from A to B; continue X; }
+  }
+}

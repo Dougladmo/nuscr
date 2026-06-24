@@ -1,0 +1,8 @@
+global protocol EndVsReceiveMerge(role A, role B, role C) {
+  choice at A {
+    m1() from A to B;
+  } or {
+    m2() from A to B;
+    m3() from A to C;
+  }
+}

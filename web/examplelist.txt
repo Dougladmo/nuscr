@@ -1,0 +1,16 @@
+test/cram-tests/refinements/state-var-contract.t/Contract.nuscr
+examples/annot/Adder.nuscr
+examples/annot/Fib.nuscr
+examples/annot/FibnoAss.nuscr
+examples/annot/SH.nuscr
+examples/annot/ThreeBuyer.nuscr
+examples/annot/TwoBuyer.nuscr
+examples/annot/test100.nuscr
+examples/annot/test100NoAss.nuscr
+examples/annot/Nego1.nuscr
+examples/from-scribble-java/exercise/calculator/EProtocol.nuscr
+examples/from-scribble-java/test/test1/Test1.nuscr
+examples/from-scribble-java/test/test2/Test2.nuscr
+examples/from-scribble-java/test/test3/Test3.nuscr
+examples/from-scribble-java/test/test4/Test4.nuscr
+examples/from-scribble-java/test/test6/Test6.nuscr

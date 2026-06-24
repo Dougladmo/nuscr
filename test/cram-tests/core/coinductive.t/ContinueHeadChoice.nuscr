@@ -1,0 +1,10 @@
+global protocol ContinueHeadChoice(role A, role B) {
+  rec X {
+    Loop() from A to B;
+    choice at A {
+      continue X;
+    } or {
+      Finish() from A to B;
+    }
+  }
+}
